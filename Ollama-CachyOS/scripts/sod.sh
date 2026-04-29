@@ -22,7 +22,9 @@ QDRANT_GRPC_PORT="${QDRANT_GRPC_PORT:-6334}"
 # Logging
 LOG_DIR="$(dirname "$0")/../logs"
 LOG_FILE="${LOG_DIR}/ollama-cachyos-devops.log"
-TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
+TIMESTAMP="$(date '+%Y-%m-%d %H:%M:%S')"
+echo "log directory: ${LOG_DIR}"
+echo "log file: ${LOG_FILE}"
 
 # Create logs directory if it doesn't exist
 mkdir -p "${LOG_DIR}"

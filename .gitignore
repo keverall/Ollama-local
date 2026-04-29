@@ -1,2 +1,6 @@
 logs/
 .vscode/*
+.vscode
+.kilo/
+logs/
+
