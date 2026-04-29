@@ -15,19 +15,19 @@ set -euo pipefail
 # Configuration
 OLLAMA_HOST="${OLLAMA_HOST:-0.0.0.0}"
 OLLAMA_PORT="${OLLAMA_PORT:-11434}"
-OLLAMA_BASE_URL="http://${OLLAMA_HOST}:${OLLAMA_PORT}"
 QDRANT_PORT="${QDRANT_PORT:-6333}"
 
-# Logging
-LOG_DIR="$(dirname "$0")/../logs"
-LOG_FILE="${LOG_DIR}/ollama-devops.log"
-TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
+# Log file for Ollama server output
+OLLAMA_LOG="logs/ollama-devops.log"
+touch "$OLLAMA_LOG"
 
-# Create logs directory if it doesn't exist
-mkdir -p "${LOG_DIR}"
+TIMESTAMP="$(date '+%Y-%m-%d %H:%M:%S')"
+
+echo "log file: ${OLLAMA_LOG}"
+
 
 log() {
-    echo "[$TIMESTAMP] $1" | tee -a "${LOG_FILE}"
+    echo "[$TIMESTAMP] $1" | tee -a "${OLLAMA_LOG}"
 }
 
 log "Stopping Ollama DevOps environment..."
